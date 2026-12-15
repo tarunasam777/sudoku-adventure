@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10172b">
+    <meta name="description" content="Sudoku Adventure — challenge your mind with a unique Sudoku puzzle game.">
+    <title>Sudoku Adventure</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- SCREEN 1: WELCOME -->
+    <section id="welcome-screen" class="intro-screen welcome-screen"
+             aria-labelledby="welcome-title">
+
+        <div class="welcome-content">
+
+            <div class="welcome-badge">
+                ✨ YOUR BRAIN'S NEXT ADVENTURE ✨
+            </div>
+
+            <div class="welcome-logo" aria-hidden="true">
+                <div class="logo-grid">
+                    <span>1</span>
+                    <span>2</span>
+                    <span>3</span>
+                    <span>4</span>
+                    <span class="logo-highlight">5</span>
+                    <span>6</span>
+                    <span>7</span>
+                    <span>8</span>
+                    <span>9</span>
+                </div>
+                <span class="logo-puzzle">🧩</span>
+            </div>
+
+            <h1 id="welcome-title" class="welcome-title">
+                Sudoku <span>Adventure</span>
+            </h1>
+
+            <p class="welcome-subtitle">
+                Think smart. Find the pattern. Solve the puzzle.
+            </p>
+
+            <p class="welcome-description">
+                Enter a world of numbers, logic, and exciting challenges.
+                Every cell brings you one step closer to victory!
+            </p>
+
+            <div class="welcome-features">
+                <div class="welcome-feature">
+                    <span class="feature-icon" aria-hidden="true">🧠</span>
+                    <span>Sharpen Your Mind</span>
+                </div>
+
+                <div class="welcome-feature">
+                    <span class="feature-icon" aria-hidden="true">🎯</span>
+                    <span>Master the Challenge</span>
+                </div>
+
+                <div class="welcome-feature">
+                    <span class="feature-icon" aria-hidden="true">🏆</span>
+                    <span>Beat Your Best</span>
+                </div>
+            </div>
+
+            <button id="welcome-next-button"
+                    class="intro-primary-button"
+                    type="button">
+                NEXT <span aria-hidden="true">→</span>
+            </button>
+
+            <p class="welcome-footer">
+                YOUR PUZZLE. YOUR STRATEGY. YOUR ADVENTURE.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- SCREEN 2: INTRODUCTION RULES -->
+    <section id="intro-rules-screen"
+             class="intro-screen intro-rules-screen"
+             aria-labelledby="intro-rules-title"
+             hidden>
+
+        <div class="intro-rules-container">
+
+            <header class="intro-rules-header">
+                <div class="rules-header-icon" aria-hidden="true">📖</div>
+
+                <p class="intro-eyebrow">BEFORE YOU BEGIN</p>
+
+                <h1 id="intro-rules-title">
+                    Read Rules Carefully and Play
+                </h1>
+
+                <p class="intro-rules-subtitle">
+                    Understand the special mechanics, learn the colours,
+                    and plan your moves before entering the Sudoku arena.
+                </p>
+            </header>
+
+
+            <div class="intro-special-rules">
+
+                <!-- CHAIN -->
+                <article class="intro-rule-card">
+                    <div class="intro-rule-card-heading">
+                        <span class="intro-rule-icon">🔗</span>
+                        <h2>1. Chain Rule</h2>
+                    </div>
+
+                    <div class="intro-rule-colour">
+                        <span class="colour-ball chain-colour"></span>
+                        <strong>Purple — Current Chain Cell</strong>
+                    </div>
+
+                    <p>
+                        Follow the active Chain cell and satisfy the game's
+                        Chain conditions to progress through the sequence.
+                    </p>
+
+                    <p class="intro-rule-tip">
+                        <strong>Strategy:</strong>
+                        Check the row, column, box, and applicable special
+                        constraints before entering a number.
+                    </p>
+                </article>
+
+
+                <!-- MIRROR -->
+                <article class="intro-rule-card">
+                    <div class="intro-rule-card-heading">
+                        <span class="intro-rule-icon">🪞</span>
+                        <h2>2. Mirror Rule</h2>
+                    </div>
+
+                    <div class="intro-rule-colour">
+                        <span class="colour-ball mirror-colour"></span>
+                        <strong>Pale Yellow — Mirror Cell</strong>
+                    </div>
+
+                    <p>
+                        Mirror cells have an additional pairing condition.
+                        Paired values must satisfy the Mirror rule as well
+                        as normal Sudoku constraints.
+                    </p>
+
+                    <p class="intro-rule-tip">
+                        <strong>Example:</strong>
+                        3 and 7 make 10. Check the partner cell when
+                        making a Mirror move.
+                    </p>
+                </article>
+
+
+                <!-- HIDDEN -->
+                <article class="intro-rule-card">
+                    <div class="intro-rule-card-heading">
+                        <span class="intro-rule-icon">🕵️</span>
+                        <h2>3. Hidden Rule</h2>
+                    </div>
+
+                    <div class="intro-rule-colour">
+                        <span class="colour-ball hidden-colour"></span>
+                        <strong>Light Green — Hidden Cell</strong>
+                    </div>
+
+                    <p>
+                        Some empty cells are marked as Hidden cells.
+                        Use Sudoku logic and feedback to determine
+                        the correct value.
+                    </p>
+
+                    <div class="intro-rule-colour">
+                        <span class="colour-ball hidden-mirror-colour"></span>
+                        <strong>Medium Green — Hidden + Mirror</strong>
+                    </div>
+
+                    <p>
+                        A medium-green cell belongs to both the Hidden
+                        and Mirror categories.
+                    </p>
+
+                    <p class="intro-rule-tip">
+                        <strong>Bonus:</strong>
+                        Correct Hidden-cell entries may award extra points.
+                    </p>
+                </article>
+
+
+                <!-- EVOLVING -->
+                <article class="intro-rule-card">
+                    <div class="intro-rule-card-heading">
+                        <span class="intro-rule-icon">🧬</span>
+                        <h2>4. Evolving Rule</h2>
+                    </div>
+
+                    <div class="intro-rule-colour">
+                        <span class="colour-ball evolving-colour"></span>
+                        <strong>Changing Puzzle State</strong>
+                    </div>
+
+                    <p>
+                        The game can evolve as you make progress.
+                        When the board changes, reassess the affected
+                        rows and update your strategy.
+                    </p>
+
+                    <p class="intro-rule-tip">
+                        <strong>Remember:</strong>
+                        Check the current board after every evolution.
+                    </p>
+                </article>
+
+
+                <!-- HOT / WARM / COLD -->
+                <article class="intro-rule-card">
+                    <div class="intro-rule-card-heading">
+                        <span class="intro-rule-icon">🌡️</span>
+                        <h2>5. Hot / Warm / Cold</h2>
+                    </div>
+
+                    <p>
+                        Feedback indicates how close your entry is to
+                        the solution. Use it as a clue, not a guarantee.
+                    </p>
+
+                    <div class="intro-rule-colour">
+                        <span class="colour-ball hot-colour"></span>
+                        <strong>Orange — Hot</strong>
+                    </div>
+
+                    <p>
+                        Your entered number is very close to the
+                        correct solution value.
+                    </p>
+
+                    <div class="intro-rule-colour">
+                        <span class="colour-ball warm-colour"></span>
+                        <strong>Amber — Warm</strong>
+                    </div>
+
+                    <p>
+                        Your entered number is moderately close.
+                    </p>
+
+                    <div class="intro-rule-colour">
+                        <span class="colour-ball cold-colour"></span>
+                        <strong>Blue — Cold</strong>
+                    </div>
+
+                    <p>
+                        Your entered number is farther from the
+                        correct solution value.
+                    </p>
+
+                    <p class="intro-rule-tip">
+                        <strong>Important:</strong>
+                        A move may satisfy Sudoku constraints but still
+                        be incorrect for the generated solution.
+                    </p>
+                </article>
+
+            </div>
+
+
+            <!-- STRATEGY -->
+            <article class="intro-rule-card intro-strategy-card">
+                <div class="intro-rule-card-heading">
+                    <span class="intro-rule-icon">🎯</span>
+                    <h2>Recommended Playing Strategy</h2>
+                </div>
+
+                <ol class="intro-strategy-list">
+                    <li>
+                        <strong>Check Chain:</strong>
+                        Pay attention to the active Chain cell.
+                    </li>
+                    <li>
+                        <strong>Check Mirror:</strong>
+                        Verify the partner cell and pairing condition.
+                    </li>
+                    <li>
+                        <strong>Solve Hidden cells:</strong>
+                        Use logical deductions and feedback.
+                    </li>
+                    <li>
+                        <strong>Watch for evolution:</strong>
+                        Recheck the board whenever the puzzle changes.
+                    </li>
+                    <li>
+                        <strong>Use Hot / Warm / Cold:</strong>
+                        Treat feedback as a guide.
+                    </li>
+                    <li>
+                        <strong>Finish the puzzle:</strong>
+                        Complete every cell while satisfying all rules.
+                    </li>
+                </ol>
+            </article>
+
+
+            <!-- RULES NAVIGATION -->
+            <footer class="intro-rules-footer">
+                <p>
+                    Ready to test your logic?
+                    Your Sudoku adventure starts now.
+                </p>
+
+                <button id="start-game-button"
+                        class="intro-primary-button"
+                        type="button">
+                    START GAME <span aria-hidden="true">→</span>
+                </button>
+
+                <button id="rules-back-button"
+                        class="intro-secondary-button"
+                        type="button">
+                    <span aria-hidden="true">←</span> BACK
+                </button>
+            </footer>
+
+        </div>
+    </section>
+
+
+    <!-- SCREEN 3: GAME -->
+    <main id="game-screen" class="game-screen" hidden>
+
+        <div class="game-container">
+
+            <!-- GAME TOOLBAR -->
+            <div class="game-toolbar">
+
+                <button id="back-to-rules-button"
+                        type="button"
+                        class="back-to-rules-button">
+                    ⬅ Back to Rules
+                </button>
+
+                <button id="pause-game-button"
+                        type="button"
+                        class="pause-game-button">
+                    ⏸ Pause Game
+                </button>
+
+                <button id="sound-toggle-button"
+                        type="button"
+                        class="sound-toggle-button">
+                    🔊 Sound ON
+                </button>
+
+            </div>
+
+
+            <div class="game-heading">
+                <p class="game-eyebrow">THE LOGIC ARENA</p>
+                <h1>🧩 Sudoku Adventure</h1>
+                <p class="game-subtitle">
+                    Every number brings you closer to victory.
+                </p>
+            </div>
+
+
+            <!-- GAME INFORMATION -->
+            <div class="game-info">
+                <div>
+                    <span class="info-label">❤️ Lives</span>
+                    <span id="lives">3</span>
+                </div>
+
+                <div>
+                    <span class="info-label">⏱️ Time</span>
+                    <span id="timer">00:00</span>
+                </div>
+
+                <div>
+                    <span class="info-label">🏆 Score</span>
+                    <span id="score">0</span>
+                </div>
+
+                <div>
+                    <span class="info-label">💡 Hints</span>
+                    <span id="hints">3</span>
+                </div>
+            </div>
+
+
+            <!-- DIFFICULTY -->
+            <div class="difficulty">
+                <label for="difficulty">DIFFICULTY</label>
+
+                <select id="difficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+
+
+            <!-- SUDOKU BOARD -->
+            <div id="sudoku-board"></div>
+
+
+            <!-- NUMBER PAD -->
+            <div class="number-pad">
+
+                <button class="number-button" type="button">1</button>
+                <button class="number-button" type="button">2</button>
+                <button class="number-button" type="button">3</button>
+                <button class="number-button" type="button">4</button>
+                <button class="number-button" type="button">5</button>
+                <button class="number-button" type="button">6</button>
+                <button class="number-button" type="button">7</button>
+                <button class="number-button" type="button">8</button>
+                <button class="number-button" type="button">9</button>
+
+                <button class="erase-button" type="button">⌫ Erase</button>
+
+            </div>
+
+
+            <!-- GAME ACTIONS -->
+            <div class="game-buttons">
+
+                <button id="hint-button" type="button">
+                    💡 Hint
+                </button>
+
+                <button id="new-game-button" type="button">
+                    🔄 New Game
+                </button>
+
+                <button id="show-solution-button" type="button">
+                    👁️ Show Solution
+                </button>
+
+                <button id="rules-button"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="rules-panel">
+                    📖 Rules
+                </button>
+
+            </div>
+
+
+            <!-- IN-GAME RULES -->
+            <section id="rules-panel"
+                     hidden
+                     aria-labelledby="rules-title">
+
+                <h2 id="rules-title">
+                    📖 Sudoku Adventure — Game Rules
+                </h2>
+
+                <p class="rules-intro">
+                    Learn the special rules, understand the board colours,
+                    and follow the recommended playing sequence.
+                </p>
+
+
+                <article class="rule-section">
+                    <h3>1. 🔗 Chain Rule</h3>
+
+                    <div class="rule-colour">
+                        <span class="colour-ball chain-colour"></span>
+                        <strong>Purple outline — Current Chain Cell</strong>
+                    </div>
+
+                    <p>
+                        Solve the currently highlighted Chain cell
+                        according to the Chain mechanics implemented
+                        in the game to progress to the next cell.
+                    </p>
+
+                    <p class="rule-example">
+                        <strong>Example:</strong>
+                        Check the current Chain cell and enter a number
+                        that satisfies the game's constraints.
+                    </p>
+                </article>
+
+
+                <article class="rule-section">
+                    <h3>2. 🪞 Mirror Rule</h3>
+
+                    <div class="rule-colour">
+                        <span class="colour-ball mirror-colour"></span>
+                        <strong>Pale yellow — Mirror Cell</strong>
+                    </div>
+
+                    <p>
+                        Mirror cells follow the mirror constraint
+                        implemented in the game. A number must satisfy
+                        both normal Sudoku rules and the Mirror condition.
+                    </p>
+
+                    <p class="rule-example">
+                        <strong>Example:</strong>
+                        If the Mirror condition requires a pair to total 10,
+                        a cell containing 3 would pair with 7.
+                    </p>
+                </article>
+
+
+                <article class="rule-section">
+                    <h3>3. 🕵️ Hidden Rule</h3>
+
+                    <div class="rule-colour">
+                        <span class="colour-ball hidden-colour"></span>
+                        <strong>Light green — Hidden Cell</strong>
+                    </div>
+
+                    <p>
+                        Certain empty cells are marked as Hidden cells.
+                        Use Sudoku logic and available feedback to find
+                        their correct values.
+                    </p>
+
+                    <p class="rule-example">
+                        <strong>Example:</strong>
+                        If a Hidden cell's correct answer is 6,
+                        enter 6 in that cell.
+                    </p>
+
+                    <div class="rule-colour">
+                        <span class="colour-ball hidden-mirror-colour"></span>
+                        <strong>Medium green — Hidden + Mirror</strong>
+                    </div>
+
+                    <p>
+                        A medium-green cell belongs to both categories.
+                    </p>
+                </article>
+
+
+                <article class="rule-section">
+                    <h3>4. 🧬 Evolving Rule</h3>
+                    <p>
+                        The puzzle can change as the game progresses.
+                        Pay attention to the board and adapt your strategy
+                        when the game changes.
+                    </p>
+                </article>
+
+
+                <article class="rule-section">
+                    <h3>5. 🌡️ Hot / Cold Rule</h3>
+
+                    <p>
+                        Feedback helps you judge how close an entered
+                        number is to the correct solution.
+                    </p>
+
+                    <div class="rule-colour">
+                        <span class="colour-ball hot-colour"></span>
+                        <strong>Orange — Hot</strong>
+                    </div>
+
+                    <p>
+                        Your entry is close to the correct answer.
+                    </p>
+
+                    <div class="rule-colour">
+                        <span class="colour-ball warm-colour"></span>
+                        <strong>Amber — Warm</strong>
+                    </div>
+
+                    <p>
+                        Your entry shows moderate closeness.
+                    </p>
+
+                    <div class="rule-colour">
+                        <span class="colour-ball cold-colour"></span>
+                        <strong>Blue — Cold</strong>
+                    </div>
+
+                    <p>
+                        Your entry is farther from the correct answer.
+                    </p>
+
+                    <p class="rule-example">
+                        <strong>Remember:</strong>
+                        Feedback is a clue. Only the actual solution
+                        confirms the correct number.
+                    </p>
+                </article>
+
+
+                <article class="rule-section playing-sequence">
+                    <h3>▶️ Recommended Playing Sequence</h3>
+
+                    <ol>
+                        <li><strong>Chain:</strong> Check the current highlighted cell.</li>
+                        <li><strong>Mirror:</strong> Check the Mirror condition.</li>
+                        <li><strong>Hidden:</strong> Identify and solve Hidden cells.</li>
+                        <li><strong>Evolving:</strong> Watch for changes.</li>
+                        <li><strong>Hot / Cold:</strong> Use feedback to evaluate guesses.</li>
+                        <li><strong>Finish:</strong> Complete the Sudoku puzzle.</li>
+                    </ol>
+                </article>
+
+                <button id="close-rules-button" type="button">
+                    ✖ Close Rules
+                </button>
+
+            </section>
+
+
+            <!-- GAME MESSAGE -->
+            <div id="message" aria-live="polite"></div>
+
+        </div>
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
